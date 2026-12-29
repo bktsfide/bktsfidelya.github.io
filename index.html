@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fidelya Bektaş | Backend & Data Engineer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Üst Menü Çubuğu -->
+  <header class="ust-bar">
+    <div class="logo" onclick="sekmeAc('hologram-alan')" style="cursor:pointer;">✦ FidelyaOS v2.6</div>
+    <nav>
+      <button class="nav-btn" onclick="sekmeAc('hologram-alan')">Rehber</button>
+      <button class="nav-btn" onclick="sekmeAc('hakkimda')">Hakkımda</button>
+      <button class="nav-btn" onclick="sekmeAc('projeler')">Projeler</button>
+      <button class="nav-btn" onclick="sekmeAc('egitim')">Eğitim</button>
+      <button class="nav-btn" onclick="sekmeAc('demo')">Terminal</button>
+    </nav>
+  </header>
+
+  <!-- Ana İçerik Alanı (Ekranda Dikey ve Yatay Ortalı) -->
+  <main class="kapsayici">
+
+    <!-- 0. Pencere: Başlangıçta Tek Başına Ortada Duran Hologram Rehber -->
+    <section id="hologram-alan" class="pencere hologram-pencere">
+      <div class="pencere-baslik koyu-baslik">
+        <span>fide_bot.holo — Sistem Rehberi [AKTİF]</span>
+        <span>[◉]</span>
+      </div>
+      <div class="pencere-icerik hologram-icerik">
+        <div class="karakter-kutu">
+          <div class="hologram-avatar">👾</div>
+          <div class="hologram-isik"></div>
+        </div>
+        <div class="konusma-balonu">
+          <p id="hologram-metin" class="daktilo-yazi"></p>
+          <div class="rehber-butonlar">
+            <button onclick="sekmeAc('hakkimda')">👉 Hakkımda'ya Git</button>
+            <button onclick="sekmeAc('projeler')">👉 Projeleri İncele</button>
+            <button onclick="sekmeAc('egitim')">👉 Eğitim & Sertifikalar</button>
+            <button onclick="sekmeAc('demo')">👉 Terminale Geç</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Pencere: Hakkımda (Başlangıçta Gizli) -->
+    <section id="hakkimda" class="pencere" style="display: none;">
+      <div class="pencere-baslik">
+        <span>fidelya_bektas.exe — Backend Engineer</span>
+        <span class="kapat-btn" onclick="sekmeAc('hologram-alan')">[Geri Dön]</span>
+      </div>
+      <div class="pencere-icerik">
+        <h1>Merhaba, ben Fidelya Bektaş 👋</h1>
+        <p class="unvan"><strong>Backend Engineer | .NET, Microservices & Data Analytics</strong></p>
+        <p>4+ yıllık yazılım geliştirme deneyimine sahip; ölçeklenebilir backend sistemler, yüksek performanslı RESTful API'ler ve dağıtık mikroservis mimarileri tasarlayan yazılım mühendisiyim.</p>
+        <p><strong>Mimari Yaklaşımım:</strong> Clean Architecture ve SOLID prensiplerine sadık kalarak; yüksek trafikli sistemlerde Redis önbellekleme, PostgreSQL sorgu optimizasyonu ve Docker konteynerizasyon çözümleri üretiyorum. Aynı zamanda Marmara Üniversitesi & YÖK Veri Analizi Okulu kapsamında Yapay Zekâ ve Makine Öğrenmesi üzerine uzmanlaşıyorum.</p>
+        
+        <div class="etiketler">
+          <span class="etiket">.NET Core & C#</span>
+          <span class="etiket">Python & Veri Analizi</span>
+          <span class="etiket">Microservices & Docker</span>
+          <span class="etiket">PostgreSQL & Redis</span>
+          <span class="etiket">RabbitMQ & SignalR</span>
+          <span class="etiket">Clean Architecture</span>
+        </div>
+
+        <div class="link-grubu">
+          <a href="https://github.com" target="_blank" class="btn-link">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" class="btn-link">LinkedIn</a>
+          <a href="mailto:bktsfidelya41@gmail.com" class="btn-link">E-Posta Gönder</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Pencere: Detaylandırılmış Teknik Projeler (Başlangıçta Gizli) -->
+    <section id="projeler" class="pencere" style="display: none;">
+      <div class="pencere-baslik">
+        <span>teknik_projeler.dir (Detaylar için projelere tıkla)</span>
+        <span class="kapat-btn" onclick="sekmeAc('hologram-alan')">[Geri Dön]</span>
+      </div>
+      <div class="pencere-icerik">
+        <h2>Seçilmiş Teknik Projeler</h2>
+
+        <details class="proje-karti" open>
+          <summary><strong>01. Microservices Architecture Solution (2025)</strong> ▾</summary>
+          <p><strong>Mimari & Amaç:</strong> Dağıtık bir mikroservis altyapısı tasarlanarak servisler arası bağımlılık en aza indirildi ve yüksek ölçeklenebilirlik sağlandı.</p>
+          <p><strong>Kullanılan Teknolojiler:</strong> .NET Core, Docker, RabbitMQ (Asenkron Mesajlaşma), RESTful API.</p>
+        </details>
+
+        <details class="proje-karti">
+          <summary><strong>02. Real-Time Low-Latency Chat Application (2025)</strong> ▾</summary>
+          <p><strong>Mimari & Amaç:</strong> Yüksek veri trafiği altında gecikme sürelerini (latency) minimize eden gerçek zamanlı mesajlaşma backend altyapısı kurgulandı.</p>
+          <p><strong>Kullanılan Teknolojiler:</strong> WebSockets, SignalR, Redis (In-Memory Caching & Pub/Sub).</p>
+        </details>
+
+        <details class="proje-karti">
+          <summary><strong>03. E-Commerce Dynamic N-Tier System (2025)</strong> ▾</summary>
+          <p><strong>Mimari & Amaç:</strong> Kullanıcı, ürün ve sipariş akış süreçlerini modüler yapıda yöneten uçtan uca dinamik e-ticaret altyapısı geliştirildi.</p>
+          <p><strong>Kullanılan Teknolojiler:</strong> C#, ASP.NET Web API, Repository Pattern, Entity Framework, MSSQL.</p>
+        </details>
+
+        <details class="proje-karti">
+          <summary><strong>04. Enterprise School Management System (2024)</strong> ▾</summary>
+          <p><strong>Mimari & Amaç:</strong> Veri erişim katmanında (DAL) güvenli yetkilendirme modelleri sunan kurumsal düzeyde okul yönetim platformu inşa edildi.</p>
+          <p><strong>Kullanılan Teknolojiler:</strong> N-Tier Architecture, Role-Based Access Control (RBAC), PostgreSQL.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 3. Pencere: Eğitim & Sertifikalar (Başlangıçta Gizli) -->
+    <section id="egitim" class="pencere" style="display: none;">
+      <div class="pencere-baslik">
+        <span>egitim_ve_sertifikalar.log</span>
+        <span class="kapat-btn" onclick="sekmeAc('hologram-alan')">[Geri Dön]</span>
+      </div>
+      <div class="pencere-icerik">
+        <h2>Eğitim ve Uzmanlık Programları</h2>
+        <ul>
+          <li><strong>Marmara Üniversitesi / YÖK (2025 – 2026):</strong> Veri Analizi Okulu - Yapay Zekâ ve Makine Öğrenmesi Uzmanlık Programı</li>
+          <li><strong>Mudanya Üniversitesi & Siliconmade Academy (2025):</strong> İleri Seviye Backend Yazılım Uzmanlığı Sertifikası (ICCW ASTM-2659 Akredite)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Pencere: Etkileşimli Terminal (Başlangıçta Gizli) -->
+    <section id="demo" class="pencere koyu-pencere" style="display: none;">
+      <div class="pencere-baslik koyu-baslik">
+        <span>fidelya@backend-os — Sistem Sorgulama</span>
+        <span class="kapat-btn" onclick="sekmeAc('hologram-alan')">[Geri Dön]</span>
+      </div>
+      <div class="pencere-icerik">
+        <p id="ekran-yazisi">> Sistem hazır. Teknik detayları sorgulamak için bir komut seçin:</p>
+        
+        <div class="buton-grubu">
+          <button onclick="mesajGoster('deneyim')">Deneyim & Mimari</button>
+          <button onclick="mesajGoster('teknoloji')">Tech Stack</button>
+          <button onclick="mesajGoster('veri')">Veri Analitiği</button>
+          <button onclick="mesajGoster('iletisim')">İletişim & Konum</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
