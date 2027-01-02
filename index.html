@@ -4,64 +4,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fidelya Bektaş | Backend & Data Engineer</title>
+  <title>Fidelya Bektaş | FidelyaOS v2.6</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="tema-pembe">
 
-  <!-- Üst Menü Çubuğu -->
+  <!-- Üst İşletim Sistemi Menüsü -->
   <header class="ust-bar">
-    <div class="logo" onclick="sekmeAc('hologram-alan')" style="cursor:pointer;">✦ FidelyaOS v2.6</div>
-    <nav>
-      <button class="nav-btn" onclick="sekmeAc('hologram-alan')">Rehber</button>
-      <button class="nav-btn" onclick="sekmeAc('hakkimda')">Hakkımda</button>
-      <button class="nav-btn" onclick="sekmeAc('projeler')">Projeler</button>
-      <button class="nav-btn" onclick="sekmeAc('egitim')">Eğitim</button>
-      <button class="nav-btn" onclick="sekmeAc('demo')">Terminal</button>
+    <div class="logo" onclick="sekmeAc('hologram-alan')">✦ FidelyaOS v2.6 <span class="canli-nokta">●</span></div>
+    <nav class="menu-linkler">
+      <button class="nav-btn" data-tr="Rehber" data-en="Guide" onclick="sekmeAc('hologram-alan')">Rehber</button>
+      <button class="nav-btn" data-tr="Hakkımda" data-en="About" onclick="sekmeAc('hakkimda')">Hakkımda</button>
+      <button class="nav-btn" data-tr="Projeler" data-en="Projects" onclick="sekmeAc('projeler')">Projeler</button>
+      <button class="nav-btn" data-tr="Eğitim" data-en="Education" onclick="sekmeAc('egitim')">Eğitim</button>
+      <button class="nav-btn" data-tr="Terminal" data-en="Terminal" onclick="sekmeAc('demo')">Terminal</button>
     </nav>
+    <div class="sistem-araclar">
+      <button class="arac-btn" onclick="temaDegistir()" title="Temayı Değiştir">🎨 Tema</button>
+      <button class="arac-btn" id="dil-btn" onclick="dilDegistir()">🌐 EN</button>
+    </div>
   </header>
 
-  <!-- Ana İçerik Alanı (Ekranda Dikey ve Yatay Ortalı) -->
+  <!-- Ana Çalışma Alanı -->
   <main class="kapsayici">
 
-    <!-- 0. Pencere: Başlangıçta Tek Başına Ortada Duran Hologram Rehber -->
+    <!-- 0. Pencere: Sesli ve İfadeli Hologram Rehber -->
     <section id="hologram-alan" class="pencere hologram-pencere">
-      <div class="pencere-baslik koyu-baslik">
+      <div class="pencere-baslik koyu-baslik surukle-tutamac">
         <span>fide_bot.holo — Sistem Rehberi [AKTİF]</span>
-        <span>[◉]</span>
+        <span>[✥ Sürükle]</span>
       </div>
       <div class="pencere-icerik hologram-icerik">
         <div class="karakter-kutu">
-          <div class="hologram-avatar">👾</div>
+          <div id="bot-ifade" class="hologram-avatar">👾</div>
           <div class="hologram-isik"></div>
         </div>
         <div class="konusma-balonu">
           <p id="hologram-metin" class="daktilo-yazi"></p>
+          
+          <!-- Sesli Anlatım Kontrolleri -->
+          <div class="ses-bar">
+            <button class="ses-btn" onclick="sesliAnlat()" data-tr="🔊 Sesli Dinle" data-en="🔊 Listen">🔊 Sesli Dinle</button>
+            <button class="ses-btn durdur" onclick="sesiDurdur()" data-tr="⏹️ Durdur" data-en="⏹️ Stop">⏹️ Durdur</button>
+          </div>
+
           <div class="rehber-butonlar">
-            <button onclick="sekmeAc('hakkimda')">👉 Hakkımda'ya Git</button>
-            <button onclick="sekmeAc('projeler')">👉 Projeleri İncele</button>
-            <button onclick="sekmeAc('egitim')">👉 Eğitim & Sertifikalar</button>
-            <button onclick="sekmeAc('demo')">👉 Terminale Geç</button>
+            <button onclick="sekmeAc('hakkimda')" data-tr="👉 Hakkımda" data-en="👉 About Me">👉 Hakkımda</button>
+            <button onclick="sekmeAc('projeler')" data-tr="👉 Projeler" data-en="👉 Projects">👉 Projeler</button>
+            <button onclick="sekmeAc('egitim')" data-tr="👉 Eğitim" data-en="👉 Education">👉 Eğitim</button>
+            <button onclick="sekmeAc('demo')" data-tr="👉 Terminal" data-en="👉 Terminal">👉 Terminal</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 1. Pencere: Hakkımda (Başlangıçta Gizli) -->
+    <!-- 1. Pencere: Hakkımda -->
     <section id="hakkimda" class="pencere" style="display: none;">
-      <div class="pencere-baslik">
-        <span>fidelya_bektas.exe — Backend Engineer</span>
+      <div class="pencere-baslik surukle-tutamac">
+        <span>fidelya_bektas.exe — Backend & Data Engineer</span>
         <span class="kapat-btn" onclick="sekmeAc('hologram-alan')">[Geri Dön]</span>
       </div>
       <div class="pencere-icerik">
-        <h1>Merhaba, ben Fidelya Bektaş 👋</h1>
+        <h1 data-tr="Merhaba, ben Fidelya Bektaş 👋" data-en="Hi, I'm Fidelya Bektaş 👋">Merhaba, ben Fidelya Bektaş 👋</h1>
         <p class="unvan"><strong>Backend Engineer | .NET, Microservices & Data Analytics</strong></p>
-        <p>4+ yıllık yazılım geliştirme deneyimine sahip; ölçeklenebilir backend sistemler, yüksek performanslı RESTful API'ler ve dağıtık mikroservis mimarileri tasarlayan yazılım mühendisiyim.</p>
-        <p><strong>Mimari Yaklaşımım:</strong> Clean Architecture ve SOLID prensiplerine sadık kalarak; yüksek trafikli sistemlerde Redis önbellekleme, PostgreSQL sorgu optimizasyonu ve Docker konteynerizasyon çözümleri üretiyorum. Aynı zamanda Marmara Üniversitesi & YÖK Veri Analizi Okulu kapsamında Yapay Zekâ ve Makine Öğrenmesi üzerine uzmanlaşıyorum.</p>
+        <p data-tr="4+ yıllık yazılım geliştirme deneyimine sahip; ölçeklenebilir backend sistemler, yüksek performanslı RESTful API'ler ve dağıtık mikroservis mimarileri tasarlayan yazılım mühendisiyim. Clean Architecture, Redis önbellekleme, Docker ve veri analitiği süreçlerinde uçtan uca çözümler üretiyorum."
+           data-en="Software engineer with 4+ years of experience designing scalable backend systems, high-performance RESTful APIs, and distributed microservice architectures. Building end-to-end solutions with Clean Architecture, Redis caching, Docker, and data analytics.">
+          4+ yıllık yazılım geliştirme deneyimine sahip; ölçeklenebilir backend sistemler, yüksek performanslı RESTful API'ler ve dağıtık mikroservis mimarileri tasarlayan yazılım mühendisiyim. Clean Architecture, Redis önbellekleme, Docker ve veri analitiği süreçlerinde uçtan uca çözümler üretiyorum.
+        </p>
         
         <div class="etiketler">
           <span class="etiket">.NET Core & C#</span>
-          <span class="etiket">Python & Veri Analizi</span>
+          <span class="etiket">Python & Data Science</span>
           <span class="etiket">Microservices & Docker</span>
           <span class="etiket">PostgreSQL & Redis</span>
           <span class="etiket">RabbitMQ & SignalR</span>
@@ -71,75 +84,82 @@
         <div class="link-grubu">
           <a href="https://github.com" target="_blank" class="btn-link">GitHub</a>
           <a href="https://linkedin.com" target="_blank" class="btn-link">LinkedIn</a>
-          <a href="mailto:bktsfidelya41@gmail.com" class="btn-link">E-Posta Gönder</a>
+          <a href="mailto:bktsfidelya41@gmail.com" class="btn-link" data-tr="E-Posta Gönder" data-en="Send Email">E-Posta Gönder</a>
         </div>
       </div>
     </section>
 
-    <!-- 2. Pencere: Detaylandırılmış Teknik Projeler (Başlangıçta Gizli) -->
+    <!-- 2. Pencere: Teknik Projeler -->
     <section id="projeler" class="pencere" style="display: none;">
-      <div class="pencere-baslik">
-        <span>teknik_projeler.dir (Detaylar için projelere tıkla)</span>
+      <div class="pencere-baslik surukle-tutamac">
+        <span>teknik_projeler.dir</span>
         <span class="kapat-btn" onclick="sekmeAc('hologram-alan')">[Geri Dön]</span>
       </div>
       <div class="pencere-icerik">
-        <h2>Seçilmiş Teknik Projeler</h2>
+        <h2 data-tr="Seçilmiş Teknik Projeler" data-en="Featured Technical Projects">Seçilmiş Teknik Projeler</h2>
 
         <details class="proje-karti" open>
           <summary><strong>01. Microservices Architecture Solution (2025)</strong> ▾</summary>
-          <p><strong>Mimari & Amaç:</strong> Dağıtık bir mikroservis altyapısı tasarlanarak servisler arası bağımlılık en aza indirildi ve yüksek ölçeklenebilirlik sağlandı.</p>
-          <p><strong>Kullanılan Teknolojiler:</strong> .NET Core, Docker, RabbitMQ (Asenkron Mesajlaşma), RESTful API.</p>
+          <p data-tr="Docker konteynerizasyon ve RabbitMQ tabanlı asenkron mesajlaşma ile geliştirilmiş yüksek ölçeklenebilir dağıtık mikroservis altyapısı."
+             data-en="Highly scalable distributed microservice infrastructure built with Docker containerization and RabbitMQ asynchronous messaging.">
+            Docker konteynerizasyon ve RabbitMQ tabanlı asenkron mesajlaşma ile geliştirilmiş yüksek ölçeklenebilir dağıtık mikroservis altyapısı.
+          </p>
         </details>
 
         <details class="proje-karti">
           <summary><strong>02. Real-Time Low-Latency Chat Application (2025)</strong> ▾</summary>
-          <p><strong>Mimari & Amaç:</strong> Yüksek veri trafiği altında gecikme sürelerini (latency) minimize eden gerçek zamanlı mesajlaşma backend altyapısı kurgulandı.</p>
-          <p><strong>Kullanılan Teknolojiler:</strong> WebSockets, SignalR, Redis (In-Memory Caching & Pub/Sub).</p>
+          <p data-tr="WebSockets, SignalR ve Redis Pub/Sub mimarisi kullanılarak gecikme süreleri minimize edilmiş anlık mesajlaşma sistemi."
+             data-en="Real-time messaging backend minimizing latency under high traffic using WebSockets, SignalR, and Redis Pub/Sub.">
+            WebSockets, SignalR ve Redis Pub/Sub mimarisi kullanılarak gecikme süreleri minimize edilmiş anlık mesajlaşma sistemi.
+          </p>
         </details>
 
         <details class="proje-karti">
           <summary><strong>03. E-Commerce Dynamic N-Tier System (2025)</strong> ▾</summary>
-          <p><strong>Mimari & Amaç:</strong> Kullanıcı, ürün ve sipariş akış süreçlerini modüler yapıda yöneten uçtan uca dinamik e-ticaret altyapısı geliştirildi.</p>
-          <p><strong>Kullanılan Teknolojiler:</strong> C#, ASP.NET Web API, Repository Pattern, Entity Framework, MSSQL.</p>
+          <p data-tr="C#, ASP.NET Web API, Repository Pattern ve Entity Framework ile kurgulanmış modüler e-ticaret altyapısı."
+             data-en="Modular e-commerce backend architected with C#, ASP.NET Web API, Repository Pattern, and Entity Framework.">
+            C#, ASP.NET Web API, Repository Pattern ve Entity Framework ile kurgulanmış modüler e-ticaret altyapısı.
+          </p>
         </details>
 
         <details class="proje-karti">
           <summary><strong>04. Enterprise School Management System (2024)</strong> ▾</summary>
-          <p><strong>Mimari & Amaç:</strong> Veri erişim katmanında (DAL) güvenli yetkilendirme modelleri sunan kurumsal düzeyde okul yönetim platformu inşa edildi.</p>
-          <p><strong>Kullanılan Teknolojiler:</strong> N-Tier Architecture, Role-Based Access Control (RBAC), PostgreSQL.</p>
+          <p data-tr="Çok katmanlı mimari ve Role-Based Access Control (RBAC) güvenlik katmanına sahip kurumsal okul yönetim platformu."
+             data-en="Enterprise school management platform featuring N-Tier architecture and Role-Based Access Control (RBAC) security.">
+            Çok katmanlı mimari ve Role-Based Access Control (RBAC) güvenlik katmanına sahip kurumsal okul yönetim platformu.
+          </p>
         </details>
       </div>
     </section>
 
-    <!-- 3. Pencere: Eğitim & Sertifikalar (Başlangıçta Gizli) -->
+    <!-- 3. Pencere: Eğitim & Sertifikalar -->
     <section id="egitim" class="pencere" style="display: none;">
-      <div class="pencere-baslik">
-        <span>egitim_ve_sertifikalar.log</span>
+      <div class="pencere-baslik surukle-tutamac">
+        <span>egitim_sertifikalar.log</span>
         <span class="kapat-btn" onclick="sekmeAc('hologram-alan')">[Geri Dön]</span>
       </div>
       <div class="pencere-icerik">
-        <h2>Eğitim ve Uzmanlık Programları</h2>
+        <h2 data-tr="Eğitim ve Uzmanlık Programları" data-en="Education & Certifications">Eğitim ve Uzmanlık Programları</h2>
         <ul>
           <li><strong>Marmara Üniversitesi / YÖK (2025 – 2026):</strong> Veri Analizi Okulu - Yapay Zekâ ve Makine Öğrenmesi Uzmanlık Programı</li>
-          <li><strong>Mudanya Üniversitesi & Siliconmade Academy (2025):</strong> İleri Seviye Backend Yazılım Uzmanlığı Sertifikası (ICCW ASTM-2659 Akredite)</li>
+          <li><strong>Mudanya Üniversitesi & Siliconmade Academy (2025):</strong> İleri Seviye Backend Yazılım Uzmanlığı Sertifikası (ICCW ASTM-2659)</li>
         </ul>
       </div>
     </section>
 
-    <!-- 4. Pencere: Etkileşimli Terminal (Başlangıçta Gizli) -->
+    <!-- 4. Pencere: Etkileşimli Terminal -->
     <section id="demo" class="pencere koyu-pencere" style="display: none;">
-      <div class="pencere-baslik koyu-baslik">
+      <div class="pencere-baslik koyu-baslik surukle-tutamac">
         <span>fidelya@backend-os — Sistem Sorgulama</span>
         <span class="kapat-btn" onclick="sekmeAc('hologram-alan')">[Geri Dön]</span>
       </div>
       <div class="pencere-icerik">
         <p id="ekran-yazisi">> Sistem hazır. Teknik detayları sorgulamak için bir komut seçin:</p>
-        
         <div class="buton-grubu">
-          <button onclick="mesajGoster('deneyim')">Deneyim & Mimari</button>
+          <button onclick="mesajGoster('deneyim')">Deneyim / Experience</button>
           <button onclick="mesajGoster('teknoloji')">Tech Stack</button>
-          <button onclick="mesajGoster('veri')">Veri Analitiği</button>
-          <button onclick="mesajGoster('iletisim')">İletişim & Konum</button>
+          <button onclick="mesajGoster('veri')">Veri / Data AI</button>
+          <button onclick="mesajGoster('iletisim')">İletişim / Contact</button>
         </div>
       </div>
     </section>
